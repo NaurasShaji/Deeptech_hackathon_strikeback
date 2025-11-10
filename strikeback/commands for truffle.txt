@@ -1,0 +1,17 @@
+﻿    1)npx truffle console --network development
+
+2)// in Terminal : 1. Get the contract
+let contract = await RewardsContract.deployed()
+
+// 2. Register your wallet
+await contract.registerUser('0xa5e911f0036103fef51c1a10acde1cb784654f41')
+
+// 3. Add test rewards
+await contract.addPendingReward('0xa5e911f0036103fef51c1a10acde1cb784654f41', 'Illegal Transactions', 'high')
+await contract.addPendingReward('0xa5e911f0036103fef51c1a10acde1cb784654f41', 'OverSpeeding', 'medium')
+await contract.addPendingReward('0xa5e911f0036103fef51c1a10acde1cb784654f41', 'Drunkard', 'low')
+await contract.addPendingReward('0xa5e911f0036103fef51c1a10acde1cb784654f41', 'Weapons', 'critical')
+
+// 4. Approve some rewards (makes them "paid")
+await contract.approveReward(0)  // First reward becomes "paid"
+await contract.approveReward(1)  // Second reward becomes "paid"

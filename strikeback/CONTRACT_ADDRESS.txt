@@ -1,0 +1,46 @@
+===========================================
+  DEPLOYED CONTRACT ADDRESS
+===========================================
+
+Contract: RewardsContract
+Address:  0x9d7510F9E799517d7c423409D32624a833c2bea7
+Network:  Ganache (localhost:7545)
+Chain ID: 5777
+
+===========================================
+  INSTRUCTIONS
+===========================================
+
+1. The Flutter app is starting in Chrome
+2. When you see the "Connect to Blockchain" dialog:
+   - Paste this address: 0x9d7510F9E799517d7c423409D32624a833c2bea7
+   - Click "Connect"
+
+3. The app will:
+   - Connect to Ganache
+   - Generate a wallet address for you
+   - Load rewards from the blockchain
+
+===========================================
+  TESTING THE CONTRACT
+===========================================
+
+To add test rewards, use Truffle console:
+
+npx truffle console --network development
+
+Then in the console:
+let contract = await RewardsContract.deployed()
+let accounts = await web3.eth.getAccounts()
+
+// Register a user (use your wallet address from the app)
+await contract.registerUser('YOUR_WALLET_ADDRESS')
+
+// Add a pending reward
+await contract.addPendingReward('YOUR_WALLET_ADDRESS', 'report-1', 'high')
+
+// Approve a reward (move from pending to paid)
+await contract.approveReward(0)
+
+===========================================
+
